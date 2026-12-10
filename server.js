@@ -134,6 +134,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, () => {
   console.log(`Сайт запущен: http://localhost:${PORT}`);
   console.log(`Админка: http://localhost:${PORT}/admin`);
-  console.log(`Пароль админки: ${ADMIN_PASSWORD}`);
   console.log('Перед публикацией в интернете задайте свой ADMIN_PASSWORD.');
 });
