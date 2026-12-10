@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="Предложи идею шоу для стрима Малого Ксера — возможно, именно она попадёт в эфир!">
+  <title>Идея в эфир — Малой Ксер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="landing">
+  <div class="backdrop"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="/" aria-label="Малой Ксер — на главную"><span class="brand-mark">М</span><span>МАЛОЙ КСЕР<span class="brand-dot">.</span></span></a>
+    <a class="admin-link" href="/admin">АДМИНКА <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="hero wrap">
+    <section class="hero-copy">
+      <div class="eyebrow"><i></i> ТВОЯ ИДЕЯ МОЖЕТ ПОПАСТЬ В ЭФИР</div>
+      <h1>Придумай шоу.<br><span>Зажжём на стриме.</span></h1>
+      <p class="lead">Есть идея для безумного челленджа, рубрики или целого шоу? Расскажи Малому Ксеру — лучшие идеи заберём в эфир.</p>
+      <div class="social-proof"><div class="avatar-stack"><img src="/assets/duo.jpg" alt=""><img src="/assets/portrait.jpg" alt=""></div><span>Стрим начинается с твоей идеи</span><span class="sparkle">✦</span></div>
+    </section>
+
+    <section class="idea-card" aria-labelledby="form-title">
+      <div class="card-head"><div><div class="card-kicker">ФОРМА ПРЕДЛОЖЕНИЯ</div><h2 id="form-title">Закидывай идею</h2></div><div class="live-pill"><span></span> LIVE</div></div>
+      <form id="idea-form">
+        <label for="name">Как тебя называть?</label>
+        <input id="name" name="name" maxlength="50" placeholder="Твой ник" autocomplete="nickname" required>
+        <label for="idea">Что устроим на стриме?</label>
+        <textarea id="idea" name="idea" maxlength="1200" rows="5" placeholder="Опиши идею: что делать, какие правила, кто участвует…" required></textarea>
+        <div class="form-meta"><span>Коротко или подробно — решать тебе</span><span id="counter">0 / 1200</span></div>
+        <button class="submit-button" type="submit"><span>Отправить идею</span><span class="button-arrow">↗</span></button>
+        <p class="privacy-note">Без спама и личных данных — только идеи для эфира.</p>
+        <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>МАЛОЙ КСЕР <span class="brand-dot">✦</span> ИДЕИ ДЛЯ ЭФИРА</span><span>Сделано для комьюнити</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

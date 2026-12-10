@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101b">
+  <title>Админка — Малой Ксер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-page">
+  <div class="admin-glow"></div>
+  <header class="topbar wrap"><a class="brand" href="/"><span class="brand-mark">М</span><span>МАЛОЙ КСЕР<span class="brand-dot">.</span></span></a><a class="admin-link" href="/">← НА САЙТ</a></header>
+  <main class="admin-wrap">
+    <section id="login-panel" class="login-card">
+      <div class="lock-icon">⌑</div><div class="card-kicker">ТОЛЬКО ДЛЯ АДМИНА</div><h1>Вход в админку</h1><p>Все идеи сообщества — в одном месте.</p>
+      <form id="login-form"><label for="password">Пароль</label><input id="password" name="password" type="password" placeholder="Введи пароль" autocomplete="current-password" required><button class="submit-button" type="submit"><span>Войти</span><span class="button-arrow">↗</span></button><div id="login-message" class="form-message" role="status" aria-live="polite"></div></form>
+    </section>
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="dashboard-head"><div><div class="eyebrow"><i></i> ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1>Идеи комьюнити</h1><p>Здесь собраны все предложения для эфира.</p></div><button id="logout" class="logout-button">Выйти <span>↗</span></button></div>
+      <div class="stats-row"><div class="stat-card"><span>ВСЕГО ИДЕЙ</span><strong id="idea-count">0</strong></div><div class="stat-card"><span>ПОСЛЕДНЯЯ ИДЕЯ</span><strong id="latest-date">—</strong></div></div>
+      <div class="ideas-toolbar"><h2>Входящие</h2><button id="refresh" class="refresh-button">↻ Обновить</button></div>
+      <div id="ideas-list" class="ideas-list"></div>
+      <div id="empty-state" class="empty-state" hidden><span>✦</span><h2>Пока тихо</h2><p>Как только появятся идеи, они будут здесь.</p></div>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

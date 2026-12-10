@@ -1,0 +1,9 @@
+{
+  "name": "maloy-show-ideas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Идеи шоу для стрима Малого Ксера",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
