@@ -4,7 +4,9 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const ROOT = __dirname;
-const PUBLIC = path.join(ROOT, 'public');
+const PUBLIC_DIR = path.join(ROOT, 'public');
+// GitHub's web upload may put the public files in the repository root.
+const PUBLIC = fs.existsSync(path.join(PUBLIC_DIR, 'index.html')) ? PUBLIC_DIR : ROOT;
 const DATA_FILE = path.join(ROOT, 'ideas.json');
 const PORT = Number(process.env.PORT || 3000);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'maloy2026';
@@ -109,7 +111,15 @@ const server = http.createServer(async (req, res) => {
 
     let requestPath = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
     if (requestPath === '/admin') requestPath = '/admin.html';
-    const file = path.resolve(PUBLIC, '.' + requestPath);
+    if (PUBLIC === ROOT && requestPath.startsWith('/assets/')) {
+      requestPath = '/' + path.basename(requestPath);
+    }
+    const relativePath = requestPath.replace(/^\/+/, '');
+    const allowedFiles = PUBLIC === ROOT
+      ? new Set(['index.html', 'admin.html', 'app.js', 'admin.js', 'styles.css', 'background.jpg', 'duo.jpg', 'portrait.jpg'])
+      : new Set(['index.html', 'admin.html', 'app.js', 'admin.js', 'styles.css', 'assets/background.jpg', 'assets/duo.jpg', 'assets/portrait.jpg']);
+    if (!allowedFiles.has(relativePath)) return send(res, 404, { error: 'Страница не найдена.' });
+    const file = path.resolve(PUBLIC, relativePath);
     if (!file.startsWith(PUBLIC + path.sep)) return send(res, 403, { error: 'Запрещено.' });
     fs.readFile(file, (error, content) => {
       if (error) return send(res, 404, { error: 'Страница не найдена.' });
